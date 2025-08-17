@@ -1,0 +1,118 @@
+{
+  "name": "comment-remover",
+  "displayName": "Comment Remover",
+  "description": "Remove redundant comments (AI/boilerplate) safely—configurable, multi-language, optional on-save.",
+  "version": "0.1.0",
+  "publisher": "menuk",
+  "engines": {
+    "vscode": "^1.88.0"
+  },
+  "icon": "icon.png",
+  "categories": [
+    "Other"
+  ],
+  "main": "./out/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "commentRemover.removeAll",
+        "title": "Comment Remover: Remove All Comments"
+      },
+      {
+        "command": "commentRemover.removeLine",
+        "title": "Comment Remover: Remove Line Comments"
+      },
+      {
+        "command": "commentRemover.removeBlock",
+        "title": "Comment Remover: Remove Block Comments"
+      },
+      {
+        "command": "commentRemover.removeByPattern",
+        "title": "Comment Remover: Remove Comments by Pattern"
+      }
+    ],
+    "keybindings": [
+      {
+        "command": "commentRemover.removeAll",
+        "key": "ctrl+alt+a",
+        "mac": "cmd+alt+a",
+        "when": "editorTextFocus"
+      },
+      {
+        "command": "commentRemover.removeLine",
+        "key": "ctrl+alt+l",
+        "mac": "cmd+alt+l",
+        "when": "editorTextFocus"
+      },
+      {
+        "command": "commentRemover.removeBlock",
+        "key": "ctrl+alt+b",
+        "mac": "cmd+alt+b",
+        "when": "editorTextFocus"
+      },
+      {
+        "command": "commentRemover.removeByPattern",
+        "key": "ctrl+alt+p",
+        "mac": "cmd+alt+p",
+        "when": "editorTextFocus"
+      }
+    ],
+    "configuration": {
+      "title": "Comment Remover",
+      "properties": {
+        "commentRemover.onSave": {
+          "type": "boolean",
+          "default": false,
+          "description": "Automatically remove comments on file save."
+        },
+        "commentRemover.keepPatterns": {
+          "type": "object",
+          "default": {
+            "global": [
+              "(?i)\\bTODO\\b",
+              "(?i)\\bFIXME\\b"
+            ]
+          },
+          "markdownDescription": "Regex patterns for comments to *keep*. Keys can be language IDs (e.g. 'python', 'java') or 'global'."
+        },
+        "commentRemover.removeDocComments": {
+          "type": "boolean",
+          "default": false,
+          "description": "Remove documentation comments (/** ... */) and Python triple-quoted docstrings."
+        },
+        "commentRemover.preserveShebang": {
+          "type": "boolean",
+          "default": true,
+          "description": "Never remove Unix shebang lines (e.g., #!/usr/bin/env python)."
+        },
+        "commentRemover.preserveFirstBlock": {
+          "type": "boolean",
+          "default": true,
+          "description": "Keep the very first block comment (often license headers)."
+        },
+        "commentRemover.workspaceScope": {
+          "type": "string",
+          "enum": [
+            "selection",
+            "activeFile"
+          ],
+          "default": "activeFile",
+          "description": "Default scope when running commands."
+        }
+      }
+    }
+  },
+  "scripts": {
+    "build": "tsc -p .",
+    "watch": "tsc -w",
+    "package": "vsce package",
+    "test": "node ./out/test/runTest.js"
+  },
+  "devDependencies": {
+    "@types/jest": "^30.0.0",
+    "@types/vscode": "^1.103.0",
+    "typescript": "^5.9.2",
+    "vsce": "^2.15.0"
+  },
+  "license": "MIT"
+}

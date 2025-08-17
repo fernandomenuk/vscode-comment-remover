@@ -1,0 +1,10 @@
+.vscode/**
+src/**
+out/test/**
+**/*.map
+test/**
+.git/**
+.gitignore
+.vscodeignore
+node_modules/**
+!node_modules/vscode/**
