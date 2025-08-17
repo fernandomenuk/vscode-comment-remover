@@ -3,7 +3,7 @@
   "displayName": "Comment Remover",
   "description": "Remove redundant comments (AI/boilerplate) safely—configurable, multi-language, optional on-save.",
   "version": "0.1.0",
-  "publisher": "Menuk Fernando",
+  "publisher": "menuk-fernando",
   "engines": {
     "vscode": "^1.88.0"
   },
