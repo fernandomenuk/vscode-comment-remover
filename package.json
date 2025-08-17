@@ -21,6 +21,7 @@
   },
   "homepage": "https://github.com/fernandomenuk/vscode-comment-remover#readme",
   "main": "./out/extension.js",
+  "activationEvents": [],
   "contributes": {
     "commands": [
       {
