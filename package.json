@@ -3,7 +3,7 @@
   "displayName": "Comment Remover",
   "description": "Remove redundant comments (AI/boilerplate) safely—configurable, multi-language, optional on-save.",
   "version": "0.1.0",
-  "publisher": "menuk",
+  "publisher": "Menuk Fernando",
   "engines": {
     "vscode": "^1.88.0"
   },
@@ -11,6 +11,15 @@
   "categories": [
     "Other"
   ],
+  "keywords": ["comments", "remove", "cleanup", "jsdoc", "regex"],
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/fernandomenuk/vscode-comment-remover.git"
+  },
+  "bugs": {
+    "url": "https://github.com/fernandomenuk/vscode-comment-remover/issues"
+  },
+  "homepage": "https://github.com/fernandomenuk/vscode-comment-remover#readme",
   "main": "./out/extension.js",
   "contributes": {
     "commands": [
