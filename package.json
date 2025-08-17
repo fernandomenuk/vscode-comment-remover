@@ -1,6 +1,6 @@
 {
-  "name": "comment-remover",
-  "displayName": "Comment Remover",
+  "name": "comment-remover-by-menuk",
+  "displayName": "Comment Remover by Menuk",
   "description": "Remove redundant comments (AI/boilerplate) safely—configurable, multi-language, optional on-save.",
   "version": "0.1.0",
   "publisher": "menuk-fernando",
